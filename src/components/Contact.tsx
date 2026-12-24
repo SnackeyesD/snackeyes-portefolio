@@ -5,6 +5,7 @@ import { SignalBars } from './SignalBars'
 import { pulseLottie, INK } from '../lib/lottieData'
 import { scrollToTop } from '../lib/lenis'
 import { useClock } from '../hooks/useClock'
+import { CvDownload } from './CvDownload'
 
 const pulse = pulseLottie(INK, 400)
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -39,14 +40,29 @@ export function Contact() {
         </h2>
 
         <div className="contact__row">
-          <p className="contact__lead">
-            Un produit à lancer, une plateforme à faire passer à l’échelle, une équipe qui cherche un ingénieur full-stack&nbsp;? Parlons-en.
-          </p>
-          <Magnetic>
-            <a className="btn btn--ink btn--xl" href="https://github.com/SnackeyesD" target="_blank" rel="noreferrer noopener" data-cursor="hide">
-              Me contacter sur GitHub <span aria-hidden>↗</span>
-            </a>
-          </Magnetic>
+          <div className="contact__intro">
+            <p className="contact__lead">
+              Un produit à lancer, une plateforme à faire passer à l'échelle, une équipe qui cherche un ingénieur full-stack&nbsp;? Parlons-en.
+            </p>
+            <CvDownload />
+          </div>
+          <div className="contact__actions">
+            <Magnetic>
+              <a className="btn btn--ink btn--xl" href="https://github.com/SnackeyesD" target="_blank" rel="noreferrer noopener" data-cursor="hide">
+                Me contacter sur GitHub <span aria-hidden>↗</span>
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a className="btn btn--outline btn--xl" href="https://www.linkedin.com/in/gloire-sayi-082437349" target="_blank" rel="noreferrer noopener" data-cursor="hide">
+                LinkedIn <span aria-hidden>↗</span>
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a className="btn btn--outline btn--xl" href="mailto:messiasayi@gmail.com" data-cursor="hide">
+                Email <span aria-hidden>↗</span>
+              </a>
+            </Magnetic>
+          </div>
         </div>
       </div>
 
@@ -57,6 +73,8 @@ export function Contact() {
         </div>
         <div className="footer__r mono">
           <a href="https://github.com/SnackeyesD" target="_blank" rel="noreferrer noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/gloire-sayi-082437349" target="_blank" rel="noreferrer noopener">LinkedIn</a>
+          <a href="mailto:messiasayi@gmail.com">Email</a>
           <button onClick={scrollToTop}>Haut ↑</button>
         </div>
       </footer>

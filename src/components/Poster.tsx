@@ -142,6 +142,263 @@ function Monte({ seed }: { seed: number }) {
   )
 }
 
+function Site({ seed, image }: { seed: number; image?: string }) {
+  const r = rng(seed)
+  // Browser chrome
+  const tabs = 4
+  const tabW = 85
+  const tabH = 28
+  const startX = 30
+  const winY = 60
+  const winH = 380
+  const winW = 340
+  const contentX = 50
+  const contentY = 100
+  const contentW = 300
+  const contentH = 320
+
+  // Generate animated content blocks - staggered entrance + flicker
+  const blocks = []
+  const rows = 9
+  const cols = 3
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      if (r() > 0.4) continue
+      const w = 50 + r() * 140
+      const h = 10 + r() * 24
+      const x = contentX + col * 100 + r() * 25
+      const y = contentY + row * 36 + r() * 8
+      const delay = (row * cols + col) * 0.06
+      const flicker = r() > 0.6
+      blocks.push(
+        <rect
+          key={`${row}-${col}`}
+          x={Math.min(x, contentX + contentW - w)}
+          y={Math.min(y, contentY + contentH - h)}
+          width={w}
+          height={h}
+          rx="4"
+          className={`p-fill${flicker ? ' p-flick' : ''}`}
+          style={{ 
+            animationDelay: `${delay}s`, 
+            opacity: 0.1 + r() * 0.5,
+            animationDuration: `${2.8 + r() * 1.2}s`
+          }}
+        />
+      )
+    }
+  }
+
+  // Animated lines (text lines) - draw animation
+  const lines = []
+  const lineRows = 12
+  for (let i = 0; i < lineRows; i++) {
+    const y = contentY + 20 + i * 26
+    const width = 80 + r() * 180
+    const delay = i * 0.12
+    lines.push(
+      <line
+        key={i}
+        x1={contentX + 10}
+        y1={y}
+        x2={contentX + 10 + width}
+        y2={y}
+        className="p-line p-draw"
+        style={{ 
+          strokeWidth: 1.5,
+          animationDelay: `${delay}s`,
+          animationDuration: `${4 + r() * 2}s`,
+          opacity: 0.2 + r() * 0.4
+        }}
+      />
+    )
+  }
+
+  // Navigation dots with active page cycling
+  const dots = []
+  for (let i = 0; i < 5; i++) {
+    dots.push(
+      <circle
+        key={i}
+        cx={200 + (i - 2) * 14}
+        cy={winY + winH + 24}
+        r={i === 2 ? 5 : 3}
+        className={i === 2 ? 'p-fill p-pulse' : 'p-fill p-dim'}
+        style={{ animationDelay: `${i * 0.3}s` }}
+      />
+    )
+  }
+
+  // Tab indicator - animated sliding
+  const activeTab = 0 // could be animated but keeping deterministic
+
+  return (
+    <g>
+      {/* Browser window frame */}
+      <rect x={startX} y={winY} width={winW} height={winH} rx="12" className="p-line" style={{ strokeWidth: 2 }} />
+      
+      {/* Tab bar background */}
+      <rect x={startX} y={winY} width={winW} height={tabH} rx="12" className="p-line p-dim" style={{ strokeWidth: 1 }} />
+      
+      {/* Tabs */}
+      {[...Array(tabs)].map((_, i) => (
+        <g key={i}>
+          <rect
+            x={startX + 12 + i * (tabW + 6)}
+            y={winY + 4}
+            width={tabW}
+            height={tabH - 8}
+            rx="6"
+            className={i === activeTab ? 'p-fill' : 'p-fill p-dim'}
+            style={{ 
+              opacity: i === activeTab ? 1 : 0.25,
+              transition: 'opacity 0.3s'
+            }}
+          />
+          {/* Tab title lines */}
+          <line
+            x1={startX + 20 + i * (tabW + 6)}
+            y1={winY + 16}
+            x2={startX + 20 + i * (tabW + 6) + 40}
+            y2={winY + 16}
+            className="p-line p-draw"
+            style={{ 
+              strokeWidth: 2, 
+              animationDelay: `${i * 0.2 + 0.5}s`,
+              animationDuration: '3s',
+              opacity: i === activeTab ? 0.8 : 0.2
+            }}
+          />
+        </g>
+      ))}
+
+      {/* URL bar with animated loading bar */}
+      <rect x={contentX} y={winY + tabH + 12} width={contentW} height={20} rx="6" className="p-line p-dim" style={{ strokeWidth: 1 }} />
+      <rect x={contentX + 12} y={winY + tabH + 16} width={120} height={12} rx="3" className="p-fill p-dim" style={{ opacity: 0.4 }} />
+      {/* Loading progress bar in URL */}
+      <rect
+        x={contentX + 12}
+        y={winY + tabH + 16}
+        width={120}
+        height={12}
+        rx="3"
+        className="p-line p-draw"
+        style={{ 
+          strokeWidth: 2, 
+          animationDelay: '0.8s',
+          animationDuration: '4s',
+          opacity: 0.6
+        }}
+      />
+
+      {/* Content area - image background suggestion */}
+      <defs>
+        <clipPath id="site-clip">
+          <rect x={contentX} y={contentY} width={contentW} height={contentH} rx="8" />
+        </clipPath>
+        {/* Pattern for subtle texture */}
+        <pattern id="site-grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" className="p-line p-dim" style={{ strokeWidth: 0.5, opacity: 0.1 }} />
+        </pattern>
+        {image && (
+          <pattern id="site-image" x="0" y="0" width={contentW} height={contentH} patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse">
+            <image 
+              x={contentX} 
+              y={contentY} 
+              width={contentW} 
+              height={contentH} 
+              href={image} 
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </pattern>
+        )}
+      </defs>
+
+      {/* Background: image if provided, otherwise grid */}
+      <rect 
+        x={contentX} 
+        y={contentY} 
+        width={contentW} 
+        height={contentH} 
+        rx="8" 
+        fill={image ? 'url(#site-image)' : 'url(#site-grid)'} 
+        style={{ opacity: image ? 0.25 : 0.3 }}
+      />
+
+      {/* Animated content blocks */}
+      <g clipPath="url(#site-clip)">
+        {/* Large hero block at top */}
+        <rect
+          x={contentX + 20}
+          y={contentY + 20}
+          width={contentW - 40}
+          height={70}
+          rx="8"
+          className="p-fill p-pulse"
+          style={{ opacity: 0.15, animationDuration: '3s' }}
+        />
+        {/* Text lines */}
+        {lines}
+        {/* Content blocks */}
+        {blocks}
+        {/* Sidebar block */}
+        <rect
+          x={contentX + contentW - 100}
+          y={contentY + 120}
+          width={80}
+          height={180}
+          rx="6"
+          className="p-fill p-flick"
+          style={{ opacity: 0.12, animationDuration: '3.5s', animationDelay: '0.4s' }}
+        />
+      </g>
+
+      {/* Page indicator dots */}
+      {dots}
+
+      {/* Center pulse */}
+      <circle cx={200} cy={winY + winH / 2} r="6" className="p-fill p-pulse" style={{ opacity: 0.5, animationDuration: '2.8s' }} />
+      
+      {/* Scroll indicator */}
+      <g className="p-scan" style={{ animationDuration: '4s' }}>
+        <line x1={contentX + 10} y1={contentY} x2={contentX + 10} y2={contentY + contentH} className="p-line p-dim" style={{ strokeWidth: 1, strokeDasharray: '8 12' }} />
+      </g>
+    </g>
+  )
+}
+
+function Certify() {
+  const lines = [104, 130, 156, 182]
+  return (
+    <g>
+      {/* Document */}
+      <rect x="92" y="54" width="216" height="330" rx="14" className="p-line" style={{ strokeWidth: 2 }} />
+      <path d="M268 54 h20 l20 20 v26 h-40 Z" className="p-line p-dim" />
+      <rect x="116" y="86" width="96" height="12" rx="4" className="p-fill" style={{ opacity: 0.85 }} />
+      <rect x="116" y="106" width="62" height="8" rx="4" className="p-fill p-dim" />
+      {lines.map((y, i) => (
+        <g key={y}>
+          <line x1="116" y1={y + 28} x2="270" y2={y + 28} className="p-line p-dim" />
+          <rect x={236 + (i % 2) * 8} y={y + 20} width={36 - (i % 2) * 8} height="8" rx="4" className="p-fill" style={{ opacity: 0.35 + i * 0.1 }} />
+        </g>
+      ))}
+      <rect x="116" y="330" width="168" height="30" rx="8" className="p-line" />
+      <rect x="130" y="342" width="58" height="8" rx="4" className="p-fill p-dim" />
+      <rect x="226" y="340" width="44" height="11" rx="4" className="p-fill" />
+      {/* Certification seal */}
+      <g className="p-spin" style={{ transformOrigin: '276px 334px', animationDuration: '18s' }}>
+        <circle cx="276" cy="334" r="46" className="p-line p-dim" strokeDasharray="4 8" />
+      </g>
+      <circle cx="276" cy="334" r="34" className="p-fill" style={{ opacity: 0.95 }} />
+      <path d="M260 334 l11 12 21 -24" className="p-line" style={{ strokeWidth: 5 }} />
+      <circle cx="284" cy="288" r="5" className="p-fill p-pulse" />
+      <g className="p-scan" style={{ animationDuration: '4.2s' }}>
+        <line x1="76" y1="0" x2="324" y2="0" className="p-line p-dim" strokeDasharray="6 8" />
+      </g>
+    </g>
+  )
+}
+
 export function Poster({ project, className = '' }: { project: Project; className?: string }) {
   const seed = project.id.split('').reduce((a, c) => a + c.charCodeAt(0) * 31, 7)
   return (
@@ -152,6 +409,8 @@ export function Poster({ project, className = '' }: { project: Project; classNam
         {project.kind === 'qr' && <QR seed={seed} />}
         {project.kind === 'shield' && <Shield />}
         {project.kind === 'monte' && <Monte seed={seed} />}
+        {project.kind === 'site' && <Site seed={seed} image={project.image} />}
+        {project.kind === 'certify' && <Certify />}
       </svg>
       <span className="poster__idx mono">{project.index}</span>
       <span className="poster__name mono">{project.name}</span>

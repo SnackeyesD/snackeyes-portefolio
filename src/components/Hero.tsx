@@ -4,6 +4,7 @@ import { LottieSvg as Lottie } from 'lottie-react'
 import { SignalField } from './SignalField'
 import { pulseLottie, LIME } from '../lib/lottieData'
 import { scrollToId } from '../lib/lenis'
+import { CvDownload } from './CvDownload'
 
 const pulse = pulseLottie(LIME)
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -102,9 +103,12 @@ export function Hero({ ready }: { ready: boolean }) {
         </h1>
 
         <div className="hero__foot">
-          <motion.p className="hero__lead" {...fade(1.35)}>
-            Je construis des produits <em>fintech</em>, <em>edtech</em> et <em>marketplaces</em> pour l’Afrique francophone, du signal télécom jusqu’à l’interface.
-          </motion.p>
+          <motion.div className="hero__intro" {...fade(1.35)}>
+            <p className="hero__lead">
+              Je construis des produits <em>fintech</em>, <em>edtech</em> et <em>marketplaces</em> pour l’Afrique francophone, du signal télécom jusqu’à l’interface.
+            </p>
+            <CvDownload />
+          </motion.div>
 
           <motion.div className="hero__badge" {...fade(1.5)}>
             <span className="hero__pulse">

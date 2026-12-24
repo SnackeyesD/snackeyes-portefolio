@@ -1,4 +1,4 @@
-export type PosterKind = 'orbit' | 'waves' | 'qr' | 'shield' | 'monte'
+export type PosterKind = 'orbit' | 'waves' | 'qr' | 'shield' | 'monte' | 'site' | 'certify'
 
 export type Project = {
   id: string
@@ -15,6 +15,7 @@ export type Project = {
   solution: string
   stack: string[]
   link?: { label: string; href: string }
+  image?: string // chemin vers /public/xxx.png pour fond de poster
 }
 
 /**
@@ -110,6 +111,42 @@ export const projects: Project[] = [
       'Une application desktop local-first « bring your own AI » : l’utilisateur branche le fournisseur de son choix (clé personnelle ou modèle local), un moteur Monte Carlo calcule les simulations, et les scripts générés ne s’exécutent que dans une sandbox Pyodide, après revue humaine et avec audit.',
     stack: ['TypeScript', 'Rust', 'Python', 'Pyodide', 'Monte Carlo', 'BYOK'],
     link: { label: 'Voir le code', href: 'https://github.com/SnackeyesD/SEE-THE-FUTURE-OF-YOUR-PROJECT' },
+  },
+  {
+    id: 'get-conseil',
+    index: '06',
+    name: 'Get-Conseil',
+    tag: 'Site vitrine · Corporate',
+    year: '2026',
+    kind: 'site',
+    hue: 195,
+    pitch: 'Site corporate complet avec CMS headless pour un cabinet de conseil congolais.',
+    role: 'Auteur · Architecture & développement full-stack',
+    status: 'En ligne · getcongo.com',
+    challenge:
+      'Get-Conseil avait besoin d’une vitrine professionnelle moderne : présentation des services, portfolio de réalisations, blog, carrières, et espace contact — le tout gérable sans dépendance technique via un CMS intégré.',
+    solution:
+      'Un site React 19 + Material UI (MUI) avec React Router v7. Pages publiques (Accueil, Services, Réalisations, Blog, Carrières, Cabinet, Contact) + espace admin headless CMS pour gérer articles, services, projets, jobs, profils carrière, slides et settings. API de contenu découplée, service d’email intégré. Déployé sur Cloudflare Pages.',
+    stack: ['React 19', 'TypeScript', 'Material UI', 'React Router v7', 'Axios', 'Cloudflare Pages', 'Headless CMS'],
+    link: { label: 'Voir le site', href: 'https://getcongo.com' },
+    image: '/get-conseil.png',
+  },
+  {
+    id: 'top-info',
+    index: '07',
+    name: 'Top Info',
+    tag: 'Facturation · Certification SFEC',
+    year: '2026',
+    kind: 'certify',
+    hue: 45,
+    pitch: 'Plateformes de facturation et de certification électronique certifiées SFEC.',
+    role: 'Project Manager · Architecte · Testeur · Reviewer',
+    status: 'Collaboration Top Info · plateformes de facturation & certification',
+    challenge:
+      'Top Info devait concevoir et faire évoluer des plateformes de facturation fiables et conformes à la certification électronique SFEC : émission et suivi des factures, calcul des taxes, gestion des règlements et certification auprès de la plateforme SFEC.',
+    solution:
+      'Intervention transverse sur la conception et la livraison des plateformes : pilotage de projet, architecture technique, revue de code, stratégie de tests et validation fonctionnelle. Les plateformes couvrent la facturation multi-client certifiée SFEC, la certification de factures et de quittances, la gestion des paiements et les exports PDF.',
+    stack: ['Node.js', 'Express', 'EJS', 'Python', 'FastAPI', 'PHP', 'Laravel', 'MySQL', 'SQLite', 'Oracle', 'Docker', 'API SFEC'],
   },
 ]
 

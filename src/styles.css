@@ -513,6 +513,9 @@ html.has-cursor * {
   font-size: 1.12em;
   color: var(--signal);
 }
+.hero__intro .cv {
+  margin-top: clamp(16px, 2.4vh, 28px);
+}
 .hero__badge {
   display: flex;
   align-items: center;
@@ -1007,6 +1010,63 @@ html.has-cursor * {
   background: var(--paper);
   color: var(--ink);
 }
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(10, 11, 10, 0.35);
+  margin-top: 0;
+}
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--signal);
+}
+
+/* ---------- Téléchargement CV ---------- */
+.cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.cv__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.cv__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.cv__link:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.sheet--lime .cv__link:hover,
+.sheet--light .cv__link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--signal);
+}
+.cv__alt {
+  opacity: 0.6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.3s;
+}
+.cv__alt:hover {
+  opacity: 1;
+}
 .btn--xl {
   padding: clamp(18px, 2vw, 28px) clamp(26px, 3vw, 44px);
   font-size: clamp(1.1rem, 1.8vw, 1.6rem);
@@ -1182,11 +1242,28 @@ html.has-cursor * {
   margin-top: clamp(40px, 8vh, 90px);
   padding-bottom: clamp(70px, 14vh, 160px);
 }
+.contact__intro {
+  flex: 1 1 32ch;
+  min-width: 0;
+}
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  max-width: 560px;
+}
+.contact__actions .btn {
+  margin-top: 0;
+}
 .contact__lead {
   max-width: 32ch;
   font-size: clamp(1.1rem, 1.8vw, 1.7rem);
   line-height: 1.3;
   letter-spacing: -0.015em;
+}
+.contact__intro .cv {
+  margin-top: 24px;
 }
 .footer {
   position: relative;
@@ -1269,6 +1346,9 @@ html.has-cursor * {
   .contact__row {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .contact__actions {
+    justify-content: flex-start;
   }
   .nav ul {
     gap: 12px;
