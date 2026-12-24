@@ -20,6 +20,7 @@ Exclu par défaut : `TCONNECTOR-v3-BAYO` (probable travail employeur), `training
 ## Parcours
 - Telecom VAS & Mobile Money — ex-Huawei (source : bio GitHub). **Dates, postes, réalisations chiffrées : à fournir.**
 - Collaboration **Top Info** (2026) — Project Manager, Architecte, Testeur & Reviewer sur les plateformes de facturation et de certification SFEC.
+  - Affichée publiquement dans le portfolio : bloc « Collaborations » de la section À propos + badge « Collaboration » sur le projet 07 dans Travaux (données `collaboration` / `scope` dans `src/data/projects.ts`).
 
 ## CV téléchargeable
 - `public/CV-SAYI-Gloire-FullStack-FR.pdf` / `.docx` (français, ATS-friendly, 2 pages)

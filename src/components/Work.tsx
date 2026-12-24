@@ -65,8 +65,11 @@ export function Work() {
                   aria-label={`Ouvrir l’étude de cas ${p.name}`}
                 >
                   <span className="row__idx mono">{p.index}</span>
-                  <span className="row__name">
-                    <span className="row__swap" data-text={p.name}>{p.name}</span>
+                  <span className="row__title">
+                    {p.collaboration && <span className="row__kind mono">Collaboration</span>}
+                    <span className="row__name">
+                      <span className="row__swap" data-text={p.name}>{p.name}</span>
+                    </span>
                   </span>
                   <span className="row__tag mono">{p.tag}</span>
                   <span className="row__year mono">{p.year}</span>

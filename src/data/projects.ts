@@ -16,6 +16,8 @@ export type Project = {
   stack: string[]
   link?: { label: string; href: string }
   image?: string // chemin vers /public/xxx.png pour fond de poster
+  collaboration?: boolean // collaboration mise en avant dans « À propos » et « Travaux »
+  scope?: string[] // périmètre fonctionnel affiché pour une collaboration
 }
 
 /**
@@ -142,6 +144,8 @@ export const projects: Project[] = [
     pitch: 'Plateformes de facturation et de certification électronique certifiées SFEC.',
     role: 'Project Manager · Architecte · Testeur · Reviewer',
     status: 'Collaboration Top Info · plateformes de facturation & certification',
+    collaboration: true,
+    scope: ['Facturation multi-client', 'Certification SFEC', 'Factures & quittances', 'Paiements', 'Exports PDF'],
     challenge:
       'Top Info devait concevoir et faire évoluer des plateformes de facturation fiables et conformes à la certification électronique SFEC : émission et suivi des factures, calcul des taxes, gestion des règlements et certification auprès de la plateforme SFEC.',
     solution:
